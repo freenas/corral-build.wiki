@@ -294,12 +294,31 @@ remote: Counting objects: 2176681, done.
 remote: Compressing objects: 100% (157/157), done.
 Receiving objects:  11% (252622/2176681), 111.44 MiB | 1.34 MiB/s
 [...]
+Checking connectivity... done.
+[0:19:37] ==> Checkout: zfsd -> zfsd
+Cloning into 'zfsd'...
+remote: Counting objects: 550, done.
+remote: Total 550 (delta 0), reused 0 (delta 0), pack-reused 550
+Receiving objects: 100% (550/550), 266.29 KiB | 0 bytes/s, done.
+Resolving deltas: 100% (219/219), done.
+Checking connectivity... done.
 ```
 
 ### Step 4 - Compile FreeNAS 9.10
 
-Now you're ready to compile FreeNAS 9.10:
+Now you're ready to compile FreeNAS 9.10.  This will likely take a fair while too, possibly several hours:
 
 ```
 # make release PROFILE=freenas9
+[0:00:00] ==> NOTICE: Selected profile: freenas9
+[0:00:01] ==> Checking build environment...
+[0:00:01] ==> Build environment is OK
+[0:00:03] ==> Sandbox is fully checked out
+Doing executing target release on host: freenas-build.example.org
+Build directory: /root/freenas-build
+script -a /root/freenas-build/_BE/release.build.log make -f /root/freenas-build/Makefile.inc1 build
+Script started, output file is /root/freenas-build/_BE/release.build.log
+[0:00:04] ==> Building world from /root/freenas-build/_BE/trueos
+[0:00:04] ==> Log file: /root/freenas-build/_BE/objs/logs/buildworld
+[...]
 ```

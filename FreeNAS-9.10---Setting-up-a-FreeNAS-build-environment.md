@@ -131,7 +131,7 @@ Run this command to install the packages needed for building FreeNAS 9.10:
   textproc/py-sphinx_numfig
 ```
 
-It will give a list of packages wanting to be installed.  Agree to that, then wait for it to finish:
+It will give a list of packages it wants to install.  Agree to that, then wait for it to finish:
 
 ```
 # pkg install ports-mgmt/poudriere-devel devel/git sysutils/cdrtools \

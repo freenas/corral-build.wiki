@@ -122,7 +122,7 @@ Password:
 #
 ```
 
-Run this command to install packages needed for FreeNAS 9.10 building:
+Run this command to install the packages needed for building FreeNAS 9.10:
 
 ```
 # pkg install ports-mgmt/poudriere-devel devel/git sysutils/cdrtools \

@@ -1,8 +1,6 @@
 Welcome to the freenas-build wiki!
 
-This is the initial page.
+Pages on the wiki:
 
-To Do:
-
-* Add instructions for setting up a dev environment, then compiling, FreeNAS 9.10 / 10
+* [How to compile FreeNAS 9.10](https://github.com/freenas/freenas-build/wiki/FreeNAS-9.10---Setting-up-a-FreeNAS-build-environment) - Instructions for setting up a dev environment, then compiling, FreeNAS 9.10
 

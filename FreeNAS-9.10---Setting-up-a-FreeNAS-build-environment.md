@@ -323,7 +323,6 @@ drwxr-xr-x  3 root  wheel        512 May 19 23:00 ..
 -rw-r--r--  1 root  wheel        156 May 19 22:54 FreeNAS-9.10-MASTER-201605191924-5fe0c83.debug.txz.sha256
 -rw-r--r--  1 root  wheel  430321664 May 19 23:00 FreeNAS-9.10-MASTER-201605191924-5fe0c83.iso
 -rw-r--r--  1 root  wheel        150 May 19 23:00 FreeNAS-9.10-MASTER-201605191924-5fe0c83.iso.sha256
-#
 ```
 
 The .iso file is what you want.  Use scp to copy it to your local PC:

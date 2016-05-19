@@ -285,4 +285,68 @@ Script started, output file is /root/freenas-build/_BE/release.build.log
 [0:00:04] ==> Building world from /root/freenas-build/_BE/trueos
 [0:00:04] ==> Log file: /root/freenas-build/_BE/objs/logs/buildworld
 [...]
+xorriso : UPDATE :  7.74% done
+xorriso : UPDATE :  61.14% done
+xorriso : UPDATE :  87.33% done
+xorriso : UPDATE :  99.45% done
+ISO image produced: 210118 sectors
+Written to medium : 210118 sectors at LBA 0
+Writing to 'stdio:/root/freenas-build/_BE/objs/FreeNAS-9.10-MASTER-201605191924-5fe0c83.iso' completed successfully.
+
+
+Script done, output file is /root/freenas-build/_BE/release.build.log
+script -a /root/freenas-build/_BE/release.build.log /root/freenas-build/build/tools/create-release-distribution.py
+Script started, output file is /root/freenas-build/_BE/release.build.log
+[2:35:47] ==> Moving installation disk ISO to release directory
+[2:35:47] ==> ISO path: /root/freenas-build/_BE/release/FreeNAS-9.10-MASTER-201605191924/x64
+[2:35:47] ==> Moving installation disk ISO to release directory
+[2:35:47] ==> ISO path: /root/freenas-build/_BE/release/FreeNAS-9.10-MASTER-201605191924/x64
+
+Script done, output file is /root/freenas-build/_BE/release.build.log
+script -a /root/freenas-build/_BE/release.build.log /root/freenas-build/build/tools/create-upgrade-distribution.py
+Script started, output file is /root/freenas-build/_BE/release.build.log
+
+Script done, output file is /root/freenas-build/_BE/release.build.log
 ```
+
+Change to the directory given in the "Moving installation disk ISO to release
+directory" line above.  Yours will likely have a different timestamp than mine:
+
+```
+# cd /root/freenas-build/_BE/release/FreeNAS-9.10-MASTER-201605191924/x64
+# ls -la
+ls -la
+total 485328
+drwxr-xr-x  2 root  wheel        512 May 19 23:00 .
+drwxr-xr-x  3 root  wheel        512 May 19 23:00 ..
+-rw-r--r--  1 root  wheel   66414452 May 19 22:54 FreeNAS-9.10-MASTER-201605191924-5fe0c83.debug.txz
+-rw-r--r--  1 root  wheel        156 May 19 22:54 FreeNAS-9.10-MASTER-201605191924-5fe0c83.debug.txz.sha256
+-rw-r--r--  1 root  wheel  430321664 May 19 23:00 FreeNAS-9.10-MASTER-201605191924-5fe0c83.iso
+-rw-r--r--  1 root  wheel        150 May 19 23:00 FreeNAS-9.10-MASTER-201605191924-5fe0c83.iso.sha256
+#
+```
+
+The .iso file is what you want.  Use scp to copy it to your local PC:
+
+```
+# scp FreeNAS-9.10-MASTER-201605191924-5fe0c83.iso jc@10.10.10.10:ISOs/
+Password:
+FreeNAS-9.10-MASTER-201605191924-5fe0c83.iso          100%  410MB  37.3MB/s   00:11    
+#
+```
+
+### Step 5 - Write ISO to flash disk
+
+You can write the ISO file directory to a USB flash drive using dd:
+
+```
+$ sudo dd if=FreeNAS-9.10-MASTER-201605191924-5fe0c83.iso of=[path-to-your-USB-drive] bs=64k
+Password:
+6566+1 records in
+6566+1 records out
+430321664 bytes transferred in 83.660888 secs (5143642 bytes/sec)
+```
+
+Alternatively, the same ISO file can be written to CD/DVD using your preferred recording software.
+
+Once the dd (or CD/DVD recording) has completed, you're ready to install FreeNAS. 😀 

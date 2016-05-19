@@ -92,56 +92,7 @@ drwxr-xr-x   2 root  wheel   5120 Mar 25 02:11 sbin
 drwxr-xr-x  33 root  wheel   1024 Mar 25 02:10 share
 ```
 
-Run the "portsnap fetch" command to retrieve the latest FreeBSD "ports" archive:
-
-```
-# portsnap fetch
-Looking up portsnap.FreeBSD.org mirrors... 7 mirrors found.
-Fetching public key from ec2-eu-west-1.portsnap.freebsd.org... done.
-Fetching snapshot tag from ec2-eu-west-1.portsnap.freebsd.org... done.
-Fetching snapshot metadata... done.
-Fetching snapshot generated at Thu May 19 01:00:52 BST 2016:
-36772f2fef86bfe3d20bdbb221fb7cf4139cd40f9696af100% of   70 MB 3216 kBps 00m22s
-Extracting snapshot... done.
-Verifying snapshot integrity... done.
-Fetching snapshot tag from ec2-eu-west-1.portsnap.freebsd.org... done.
-Fetching snapshot metadata... done.
-Updating from Thu May 19 01:00:52 BST 2016 to Thu May 19 18:21:04 BST 2016.
-Fetching 4 metadata patches... done.
-Applying metadata patches... done.
-Fetching 1 metadata files... done.
-Fetching 3015 patches. 
-(3015/3015) 100.00%  done.                                       
-done.
-Applying patches... 
-done.
-Fetching 2 new ports or files... done.
-```
-
-Now unpack it, so it can be used (this will take a while):
-
-```
-# portsnap extract
-/usr/ports/.arcconfig
-/usr/ports/.gitattributes
-/usr/ports/.gitignore
-/usr/ports/CHANGES
-/usr/ports/CONTRIBUTING.md
-/usr/ports/COPYRIGHT
-/usr/ports/GIDs
-/usr/ports/Keywords/desktop-file-utils.ucl
-/usr/ports/Keywords/fc.ucl
-[...]
-/usr/ports/x11/yad/
-/usr/ports/x11/yakuake-kde4/
-/usr/ports/x11/yalias/
-/usr/ports/x11/yeahconsole/
-/usr/ports/x11/yelp/
-/usr/ports/x11/zenity/
-Building new INDEX files... done.
-```
-
-Update the FreeBSD base system by running `freebsd-update fetch`, then `freebsd-update install`:
+Update the system by running `freebsd-update fetch`, then `freebsd-update install`:
 
 ```
 # freebsd-update fetch
@@ -171,7 +122,7 @@ src component not installed, skipped
 Installing updates... done.
 ```
 
-Now reboot, so the newly downloaded system is active:
+Now reboot, so the updated files are active:
 
 ```
 # reboot
@@ -211,7 +162,7 @@ Password:
 #
 ```
 
-Install the build time dependencies for FreeNAS 9.10 using this command:
+Run this command to install packages needed for FreeNAS 9.10 building:
 
 ```
 # pkg install ports-mgmt/poudriere-devel devel/git sysutils/cdrtools archivers/pxz lang/python \
@@ -309,7 +260,7 @@ Fetching python27-2.7.11_2.txz: 100%   10 MiB   5.3MB/s    00:02
 [...]
 ```
 
-Now grab the FreeNAS builder:
+Now grab the FreeNAS-build:
 
 ```
 # git clone https://github.com/freenas/freenas-build.git

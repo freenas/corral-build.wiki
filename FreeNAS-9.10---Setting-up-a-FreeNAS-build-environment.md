@@ -1,4 +1,4 @@
-## Instructions for compiling FreeNAS and generating an installation ISO
+## Instructions for compiling FreeNAS 9.10 and generating an installation ISO
 
 ### Step 1 - Install FreeBSD 10.x (latest)
 

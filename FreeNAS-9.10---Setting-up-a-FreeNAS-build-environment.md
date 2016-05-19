@@ -331,8 +331,7 @@ The .iso file is what you want.  Use scp to copy it to your local PC:
 ```
 # scp FreeNAS-9.10-MASTER-201605191924-5fe0c83.iso jc@10.10.10.10:ISOs/
 Password:
-FreeNAS-9.10-MASTER-201605191924-5fe0c83.iso          100%  410MB  37.3MB/s   00:11    
-#
+FreeNAS-9.10-MASTER-201605191924-5fe0c83.iso   100%  410MB  37.3MB/s   00:11    
 ```
 
 ### Step 5 - Write ISO to flash disk

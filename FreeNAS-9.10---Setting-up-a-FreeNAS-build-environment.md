@@ -52,46 +52,6 @@ Password:
 #
 ```
 
-Change to the /usr directory, then remove the `doc`, `ports`, and `source` directories if they exist:
-
-```
-# cd /usr/
-# ls -la
-total 96
-drwxr-xr-x  15 root  wheel    512 May 19 17:52 .
-drwxr-xr-x  18 root  wheel   1024 May 19 17:58 ..
-drwxr-xr-x   2 root  wheel   8192 May 19 17:49 bin
-drwxr-xr-x   2 root  wheel    512 Mar 25 02:10 games
-drwxr-xr-x   3 root  wheel    512 May 19 17:52 home
-drwxr-xr-x  55 root  wheel   6144 Mar 25 02:10 include
-drwxr-xr-x   8 root  wheel  13824 Mar 25 02:11 lib
-drwxr-xr-x   5 root  wheel  13824 May 19 17:49 lib32
-drwxr-xr-x   6 root  wheel    512 Mar 25 02:10 libdata
-drwxr-xr-x   8 root  wheel   1536 May 19 17:49 libexec
-drwxr-xr-x   2 root  wheel    512 Mar 25 02:10 local
-drwxr-xr-x   2 root  wheel    512 Mar 25 02:10 obj
-drwxr-xr-x   2 root  wheel   5120 Mar 25 02:11 sbin
-drwxr-xr-x  33 root  wheel   1024 Mar 25 02:10 share
-drwxr-xr-x   2 root  wheel    512 Mar 25 02:10 src
-# rm -rf doc ports src
-# ls -la
-total 92
-drwxr-xr-x  14 root  wheel    512 May 19 19:30 .
-drwxr-xr-x  18 root  wheel   1024 May 19 17:58 ..
-drwxr-xr-x   2 root  wheel   8192 May 19 17:49 bin
-drwxr-xr-x   2 root  wheel    512 Mar 25 02:10 games
-drwxr-xr-x   3 root  wheel    512 May 19 17:52 home
-drwxr-xr-x  55 root  wheel   6144 Mar 25 02:10 include
-drwxr-xr-x   8 root  wheel  13824 Mar 25 02:11 lib
-drwxr-xr-x   5 root  wheel  13824 May 19 17:49 lib32
-drwxr-xr-x   6 root  wheel    512 Mar 25 02:10 libdata
-drwxr-xr-x   8 root  wheel   1536 May 19 17:49 libexec
-drwxr-xr-x   2 root  wheel    512 Mar 25 02:10 local
-drwxr-xr-x   2 root  wheel    512 Mar 25 02:10 obj
-drwxr-xr-x   2 root  wheel   5120 Mar 25 02:11 sbin
-drwxr-xr-x  33 root  wheel   1024 Mar 25 02:10 share
-```
-
 Update the system by running `freebsd-update fetch`, then `freebsd-update install`:
 
 ```

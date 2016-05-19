@@ -234,7 +234,7 @@ Resolving deltas: 100% (3234/3234), done.
 Checking connectivity... done.
 ```
 
-Change into the cloned freebsd-build directory, then download the FreeNAS (and dependencies) source.  Depending upon your internet connection speed, it might take a while:
+Change into the new `freenas-build` directory, then download the FreeNAS (and dependencies) source.  Depending upon your internet connection speed, it might take a while:
 
 ```
 # cd freenas-build

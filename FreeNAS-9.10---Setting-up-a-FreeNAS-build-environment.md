@@ -165,17 +165,19 @@ Password:
 Run this command to install packages needed for FreeNAS 9.10 building:
 
 ```
-# pkg install ports-mgmt/poudriere-devel devel/git sysutils/cdrtools archivers/pxz lang/python \
-lang/python27 lang/python3 lang/python34 sysutils/grub2-pcbsd sysutils/xorriso devel/gmake www/npm012 \
-textproc/py-sphinx_numfig
+# pkg install ports-mgmt/poudriere-devel devel/git sysutils/cdrtools \
+  archivers/pxz lang/python lang/python27 lang/python3 lang/python34 \
+  sysutils/grub2-pcbsd sysutils/xorriso devel/gmake www/npm012 \
+  textproc/py-sphinx_numfig
 ```
 
 It will give a list of packages wanting to be installed.  Agree to that, then wait for it to finish:
 
 ```
-# pkg install ports-mgmt/poudriere-devel devel/git sysutils/cdrtools archivers/pxz lang/python \
-? lang/python27 lang/python3 lang/python34 sysutils/grub2-pcbsd sysutils/xorriso devel/gmake www/npm012 \
-? textproc/py-sphinx_numfig
+# pkg install ports-mgmt/poudriere-devel devel/git sysutils/cdrtools \
+  archivers/pxz lang/python lang/python27 lang/python3 lang/python34 \
+  sysutils/grub2-pcbsd sysutils/xorriso devel/gmake www/npm012 \
+  textproc/py-sphinx_numfig
 The package management tool is not yet installed on your system.
 Do you want to fetch and install it now? [y/N]: y
 Bootstrapping pkg from pkg+http://pkg.FreeBSD.org/FreeBSD:10:amd64/quarterly, please wait...
@@ -260,7 +262,7 @@ Fetching python27-2.7.11_2.txz: 100%   10 MiB   5.3MB/s    00:02
 [...]
 ```
 
-Now grab the FreeNAS-build:
+Now grab FreeNAS-build:
 
 ```
 # git clone https://github.com/freenas/freenas-build.git
@@ -272,7 +274,7 @@ Resolving deltas: 100% (3234/3234), done.
 Checking connectivity... done.
 ```
 
-Change into that cloned source directory, then retrieve the source code building FreeNAS.  Depending upon your internet connection speed, it might take a while:
+Change into the cloned freebsd-build directory, then download the FreeNAS (and dependencies) source.  Depending upon your internet connection speed, it might take a while:
 
 ```
 # cd freenas-build

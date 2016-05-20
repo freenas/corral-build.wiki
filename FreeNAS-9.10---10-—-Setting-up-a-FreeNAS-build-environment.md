@@ -1,4 +1,4 @@
-## Instructions for compiling FreeNAS 9.10 and generating an installation ISO
+## Instructions for compiling FreeNAS 9.10 or 10 to generate an installation ISO
 
 ### Step 1 - Install FreeBSD 10.x (latest)
 
@@ -122,7 +122,7 @@ Password:
 #
 ```
 
-Run this command to install the packages needed for building FreeNAS 9.10:
+Run this command to install the packages needed for building FreeNAS:
 
 ```
 # pkg install ports-mgmt/poudriere-devel devel/git sysutils/cdrtools \
@@ -234,7 +234,10 @@ Resolving deltas: 100% (3234/3234), done.
 Checking connectivity... done.
 ```
 
-Change into the new `freenas-build` directory, then run `make checkout PROFILE=freenas9` to download the FreeNAS (and dependencies) source code.
+Change into the new `freenas-build` directory, then run `make checkout` with the appropriate profile to download the FreeNAS (and dependencies) source code.
+
+* For FreeNAS 9.10, add `PROFILE=freenas9` to `make checkout`.  eg use `make checkout PROFILE=freenas9`
+* For FreeNAS 10, leave out the profile keyword.  eg just do `make checkout`
 
 Depending upon your internet connection speed, this might take a while:
 
@@ -268,9 +271,12 @@ Resolving deltas: 100% (219/219), done.
 Checking connectivity... done.
 ```
 
-### Step 4 - Compile FreeNAS 9.10
+### Step 4 - Compile FreeNAS
 
-Now you're ready to compile FreeNAS 9.10.  This will likely take a fair while too, possibly several hours:
+Now you're ready to compile FreeNAS using the `make release` command.  This will likely take a fair while too, possibly several hours.
+
+* For FreeNAS 9.10, add `PROFILE=freenas9` to `make release`.  eg use `make release PROFILE=freenas9`
+* For FreeNAS 10, leave out the profile keyword.  eg just do `make release`
 
 ```
 # make release PROFILE=freenas9

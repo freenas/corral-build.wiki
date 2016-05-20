@@ -234,10 +234,10 @@ Resolving deltas: 100% (3234/3234), done.
 Checking connectivity... done.
 ```
 
-Change into the new `freenas-build` directory, then run `make checkout` with the appropriate profile to download the FreeNAS (and dependencies) source code.
+Change into the new `freenas-build` directory, then run the appropriate `make checkout` command to download the FreeNAS (and dependencies) source code:
 
-* For FreeNAS 9.10, add `PROFILE=freenas9` to `make checkout`.  eg use `make checkout PROFILE=freenas9`
-* For FreeNAS 10, leave out the profile keyword.  eg just do `make checkout`
+* For FreeNAS 10, use `make checkout`
+* For FreeNAS 9.10, use `make checkout PROFILE=freenas9`
 
 Depending upon your internet connection speed, this might take a while:
 
@@ -273,10 +273,12 @@ Checking connectivity... done.
 
 ### Step 4 - Compile FreeNAS
 
-Now you're ready to compile FreeNAS using the `make release` command.  This will likely take a fair while too, possibly several hours.
+Now you're ready to compile FreeNAS using the appropriate `make release` command:
 
-* For FreeNAS 9.10, add `PROFILE=freenas9` to `make release`.  eg use `make release PROFILE=freenas9`
-* For FreeNAS 10, leave out the profile keyword.  eg just do `make release`
+* For FreeNAS 10, use `make release`
+* For FreeNAS 9.10, use `make release PROFILE=freenas9`
+
+This will likely take a fair while too, possibly several hours:
 
 ```
 # make release PROFILE=freenas9

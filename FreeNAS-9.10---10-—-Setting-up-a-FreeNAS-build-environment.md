@@ -356,3 +356,40 @@ Password:
 Alternatively, the same ISO file can be written to CD/DVD using your preferred recording software.
 
 Once the dd (or CD/DVD recording) has completed, you're ready to install FreeNAS. 😀 
+
+### Epilogue - Updating the source tree
+
+Whenever you want to create an updated FreeNAS ISO, using newer source code, it's really easy.
+
+You just need to run the appropriate `make update` command from the `freenas-build` directory:
+
+* For FreeNAS 10, use `make update`
+* For FreeNAS 9.10, use `make update PROFILE=freenas9`
+
+Like this, for updating the FreeNAS 9.10 source:
+
+```
+# make update PROFILE=freenas9
+[0:00:00] ==> NOTICE: Selected profile: freenas9
+[0:00:00] ==> Checking build environment...
+[0:00:00] ==> Build environment is OK
+Already up-to-date.
+[0:00:02] ==> Checkout: freenas -> freenas
+Current branch master is up to date.
+[0:00:03] ==> Checkout: trueos -> trueos
+Current branch freebsd10 is up to date.
+[0:00:06] ==> Checkout: ports -> ports
+Current branch branches/2016Q2 is up to date.
+[0:00:11] ==> Checkout: py-licenselib -> py-licenselib
+Current branch master is up to date.
+[0:00:11] ==> Checkout: py-libzfs -> py-libzfs
+Current branch master is up to date.
+[0:00:12] ==> Checkout: py-bsd -> py-bsd
+Current branch master is up to date.
+[0:00:12] ==> Checkout: samba -> samba
+Current branch v4-3-stable is up to date.
+[0:00:14] ==> Checkout: zfsd -> zfsd
+Current branch master is up to date.
+```
+
+Then compile FreeNAS again, using the instructions from [Step 4](https://github.com/freenas/freenas-build/wiki/FreeNAS-9.10---10-—-Setting-up-a-FreeNAS-build-environment#step-4---compile-freenas).

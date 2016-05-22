@@ -343,7 +343,7 @@ FreeNAS-9.10-MASTER-201605191924-5fe0c83.iso   100%  410MB  37.3MB/s   00:11
 
 ### Step 5 - Write ISO to flash disk
 
-You can write the ISO file directory to a USB flash drive using dd:
+You can write the ISO file directly to a USB flash drive using dd:
 
 ```
 $ sudo dd if=FreeNAS-9.10-MASTER-201605191924-5fe0c83.iso of=[your-USB-drive] bs=64k

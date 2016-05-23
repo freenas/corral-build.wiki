@@ -341,7 +341,7 @@ Password:
 FreeNAS-9.10-MASTER-201605191924-5fe0c83.iso   100%  410MB  37.3MB/s   00:11    
 ```
 
-### Step 5 - Write ISO to flash disk
+### Step 5 - Write ISO to flash drive
 
 You can write the ISO file directly to a USB flash drive using dd:
 

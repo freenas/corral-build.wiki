@@ -127,7 +127,7 @@ Run this command to install the packages needed for building FreeNAS:
 ```
 # pkg install ports-mgmt/poudriere-devel devel/git sysutils/cdrtools \
   archivers/pxz lang/python lang/python27 lang/python3 lang/python34 \
-  sysutils/grub2-pcbsd sysutils/xorriso devel/gmake www/npm012 \
+  sysutils/grub2-pcbsd sysutils/grub2-efi sysutils/xorriso devel/gmake www/npm012 \
   textproc/py-sphinx_numfig
 ```
 

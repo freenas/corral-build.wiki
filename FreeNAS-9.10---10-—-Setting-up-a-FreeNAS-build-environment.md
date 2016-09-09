@@ -121,107 +121,6 @@ $ su -
 Password:
 #
 ```
-
-Run this command to install the packages needed for building FreeNAS:
-
-```
-# pkg install ports-mgmt/poudriere-devel devel/git sysutils/cdrtools \
-  archivers/pxz lang/python lang/python27 lang/python3 lang/python34 \
-  sysutils/grub2-pcbsd sysutils/grub2-efi sysutils/xorriso devel/gmake www/npm012 \
-  textproc/py-sphinx_numfig
-```
-
-It will give a list of packages it wants to install.  Agree to that, then wait for it to finish:
-
-```
-# pkg install ports-mgmt/poudriere-devel devel/git sysutils/cdrtools \
-  archivers/pxz lang/python lang/python27 lang/python3 lang/python34 \
-  sysutils/grub2-pcbsd sysutils/xorriso devel/gmake www/npm012 \
-  textproc/py-sphinx_numfig
-The package management tool is not yet installed on your system.
-Do you want to fetch and install it now? [y/N]: y
-Bootstrapping pkg from pkg+http://pkg.FreeBSD.org/FreeBSD:10:amd64/quarterly, please wait...
-Verifying signature with trusted certificate pkg.freebsd.org.2013102301... done
-Installing pkg-1.7.2...
-Extracting pkg-1.7.2: 100%
-Updating FreeBSD repository catalogue...
-Fetching meta.txz: 100%    944 B   0.9kB/s    00:01    
-Fetching packagesite.txz: 100%    5 MiB   2.8MB/s    00:02    
-Processing entries: 100%
-FreeBSD repository update completed. 25088 packages processed.
-Updating database digests format: 100%
-The following 55 package(s) will be affected (of 0 checked):
-
-New packages to be INSTALLED:
-	poudriere-devel: 3.1.99.20160216
-	git: 2.7.4_1
-	cdrtools: 3.01
-	pxz: 0.20141018_1
-	python: 2.7_2,2
-	python27: 2.7.11_2
-	python3: 3_3
-	python34: 3.4.4_2
-	grub2-pcbsd: 2.02q_8
-	xorriso: 1.3.4_5
-	gmake: 4.1_2
-	npm012: 2.14.7_1
-	py27-sphinx_numfig: r13
-	expat: 2.1.0_3
-	p5-Error: 0.17024
-	perl5: 5.20.3_12
-	cvsps: 2.1_1
-	p5-Authen-SASL: 2.16_1
-	p5-Digest-HMAC: 1.03_1
-	p5-GSSAPI: 0.28_1
-	curl: 7.48.0_1
-	ca_root_nss: 3.22.2
-	p5-Net-SMTP-SSL: 1.03
-	p5-IO-Socket-SSL: 2.024
-	p5-Net-SSLeay: 1.72
-	p5-IO-Socket-IP: 0.37
-	p5-Socket: 2.021
-	p5-Mozilla-CA: 20160104
-	gettext-runtime: 0.19.7
-	indexinfo: 0.2.4
-	gcc: 4.8.5_2
-	mpc: 1.0.3
-	gmp: 5.1.3_3
-	mpfr: 3.1.3_1
-	binutils: 2.25.1_1,1
-	gcc-ecj: 4.5
-	python2: 2_3
-	libffi: 3.2.1
-	freetype2: 2.6.3
-	libisofs: 1.4.2
-	libburn: 1.4.2.pl01
-	node012: 0.12.14
-	py27-sphinx: 1.3.1_2
-	py27-snowballstemmer: 1.2.0_1
-	py27-pystemmer: 1.3.0_1
-	py27-setuptools27: 20.0
-	py27-six: 1.10.0
-	py27-sphinx_rtd_theme: 0.1.9
-	py27-alabaster: 0.7.6
-	py27-pygments: 2.1
-	py27-docutils: 0.12
-	py27-Babel: 2.2.0_1
-	py27-pytz: 2016.1,1
-	py27-Jinja2: 2.8
-	py27-MarkupSafe: 0.23
-
-The process will require 720 MiB more space.
-139 MiB to be downloaded.
-
-Proceed with this action? [y/N]: y
-Fetching poudriere-devel-3.1.99.20160216.txz: 100%  642 KiB 657.1kB/s    00:01
-Fetching git-2.7.4_1.txz: 100%    4 MiB   3.7MB/s    00:01
-Fetching cdrtools-3.01.txz: 100%  755 KiB 773.0kB/s    00:01
-Fetching pxz-0.20141018_1.txz: 100%   14 KiB  14.4kB/s    00:01
-Fetching python-2.7_2,2.txz: 100%    996 B   1.0kB/s    00:01
-Fetching python27-2.7.11_2.txz: 100%   10 MiB   5.3MB/s    00:02
-[...]
-```
-
 Now grab FreeNAS-build:
 
 ```
@@ -234,10 +133,10 @@ Resolving deltas: 100% (3234/3234), done.
 Checking connectivity... done.
 ```
 
-Change into the new `freenas-build` directory, then run the appropriate `make checkout` command to download the FreeNAS (and dependencies) source code:
+Change into the new `freenas-build` directory, then run the appropriate `make bootstrap-pkgs` and then `make checkout` command to download the FreeNAS (and dependencies) source code:
 
-* For FreeNAS 10, use `make checkout`
-* For FreeNAS 9.10, use `make checkout PROFILE=freenas9`
+* For FreeNAS 10, use `make bootstrap-pkgs && make checkout`
+* For FreeNAS 9.10, use `make bootstrap-pkgs && make checkout PROFILE=freenas9`
 
 Depending upon your internet connection speed, this might take a while:
 

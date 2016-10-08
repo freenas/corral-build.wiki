@@ -142,7 +142,7 @@ Depending upon your internet connection speed, this might take a while:
 
 ```
 # cd freenas-build
-# make checkout PROFILE=freenas9
+# make bootstrap-pkgs && make checkout PROFILE=freenas9
 [0:00:00] ==> NOTICE: Selected profile: freenas9
 [0:00:00] ==> Checking build environment...
 [0:00:00] ==> Build environment is OK

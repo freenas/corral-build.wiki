@@ -121,6 +121,43 @@ $ su -
 Password:
 #
 ```
+Install git:
+
+```
+# pkg install git
+Updating FreeBSD repository catalogue...
+FreeBSD repository is up-to-date.
+All repositories are up-to-date.
+The following 17 package(s) will be affected (of 0 checked):
+
+New packages to be INSTALLED:
+	git: 2.9.2_2
+	expat: 2.2.0
+	p5-Error: 0.17024
+	perl5: 5.20.3_15
+	cvsps: 2.1_2
+	pcre: 8.39
+	p5-Authen-SASL: 2.16_1
+	p5-Digest-HMAC: 1.03_1
+	p5-GSSAPI: 0.28_1
+	curl: 7.51.0_1
+	ca_root_nss: 3.27.1
+	p5-Net-SMTP-SSL: 1.03
+	p5-IO-Socket-SSL: 2.038
+	p5-Net-SSLeay: 1.78
+	p5-IO-Socket-IP: 0.37_1
+	p5-Socket: 2.021
+	p5-Mozilla-CA: 20160104
+
+Number of packages to be installed: 17
+
+The process will require 82 MiB more space.
+20 MiB to be downloaded.
+
+Proceed with this action? [y/N]: y
+[...]
+#
+```
 Now grab FreeNAS-build:
 
 ```

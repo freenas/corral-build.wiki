@@ -209,6 +209,14 @@ Checking connectivity... done.
 
 ### Step 4 - Compile FreeNAS
 
+When building FreeNAS 10 on systems with less than 32GB of memory (RAM plus swap) you
+may find it necessary to limit the number of parallel jobs used by the Poudriere package
+builder. Doing so will reduce memory usage at the cost of longer build times. Set the
+POUDRIERE_JOBS environment variable to control this parameter. For example, to only
+allow a single build job, set the value thus before invoking make:
+
+# setenv POUDRIERE_JOBS 1
+
 Now you're ready to compile FreeNAS using the appropriate `make release` command:
 
 * For FreeNAS 10, use `make release`

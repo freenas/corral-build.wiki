@@ -1,10 +1,10 @@
 ## Instructions for compiling FreeNAS 9.10 or 10 to generate an installation ISO
 
-### Step 1 - Install FreeBSD 10.x (latest)
+### Step 1 - Install FreeBSD 11.x (latest)
 
-Compiling FreeNAS requires a working FreeBSD 10.3 system.  Using a Virtual Machine (VM) is fine.
+Compiling FreeNAS requires a working FreeBSD 11 system.  Using a Virtual Machine (VM) is fine.
 
-Install FreeBSD 10.3, using the defaults for everything except the packages to install in the "Distribution Select" screen.
+Install FreeBSD 11, using the defaults for everything except the packages to install in the "Distribution Select" screen.
 
 In that screen, unselect everything except "lib32" as shown in the following screenshot:
 
@@ -26,7 +26,7 @@ Login remotely as your user, then change to the root user using su:
 $ ssh -l jc 192.168.215.188
 Password for jc@freenas-build.example.org:
 Last login: Thu May 19 17:55:04 2016
-FreeBSD 10.3-RELEASE (GENERIC) #0 r297264: Fri Mar 25 02:10:02 UTC 2016
+FreeBSD 11.0-RELEASE (GENERIC) #0: Fri Mar 25 02:10:02 UTC 2016
 
 Welcome to FreeBSD!
 
@@ -58,14 +58,14 @@ Update the system by running `freebsd-update fetch`, then `freebsd-update instal
 # freebsd-update fetch
 src component not installed, skipped
 Looking up update.FreeBSD.org mirrors... 4 mirrors found.
-Fetching metadata signature for 10.3-RELEASE from update5.freebsd.org... done.
+Fetching metadata signature for 11.0-RELEASE from update4.freebsd.org... done.
 Fetching metadata index... done.
 Inspecting system... done.
 Preparing to download files... done.
 Fetching 62 patches.....10....20....30....40....50....60. done.
 Applying patches... done.
 
-The following files will be updated as part of updating to 10.3-RELEASE-p3:
+The following files will be updated as part of updating to 11.0-RELEASE-p6:
 /bin/freebsd-version
 /boot/kernel/kernel
 /boot/kernel/kernel.symbols
@@ -96,7 +96,7 @@ Login remotely as your user, then change to the root user using su:
 $ ssh -l jc 192.168.215.188
 Password for jc@freenas-build.example.org:
 Last login: Thu May 19 19:50:35 2016 from 192.168.215.1
-FreeBSD 10.3-RELEASE-p3 (GENERIC) #0: Tue May 17 08:43:55 UTC 2016
+FreeBSD 11.0-RELEASE-p6 (GENERIC) #0: Tue May 17 08:43:55 UTC 2016
 
 Welcome to FreeBSD!
 
@@ -212,8 +212,8 @@ Checking connectivity... done.
 When building FreeNAS 10 on systems with less than 32GB of memory (RAM plus swap) you
 may find it necessary to limit the number of parallel jobs used by the Poudriere package
 builder. Doing so will reduce memory usage at the cost of longer build times. Set the
-POUDRIERE_JOBS environment variable to control this parameter. For example, to only
-allow a single build job, set the value thus before invoking make:
+POUDRIERE_JOBS environment variable to control this parameter. For example, to allow only
+a single build job, set the value thus before invoking make:
 
 `setenv POUDRIERE_JOBS 1`
 

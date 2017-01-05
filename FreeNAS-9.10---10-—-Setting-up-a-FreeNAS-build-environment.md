@@ -215,7 +215,7 @@ builder. Doing so will reduce memory usage at the cost of longer build times. Se
 POUDRIERE_JOBS environment variable to control this parameter. For example, to only
 allow a single build job, set the value thus before invoking make:
 
-#setenv POUDRIERE_JOBS 1
+`setenv POUDRIERE_JOBS 1`
 
 Now you're ready to compile FreeNAS using the appropriate `make release` command:
 
